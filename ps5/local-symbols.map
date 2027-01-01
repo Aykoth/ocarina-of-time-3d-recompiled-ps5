@@ -1,0 +1,7 @@
+/* Our replacements for calls the console lacks stay inside the program. */
+{
+    local:
+        fork;
+        isatty;
+        pathconf;
+};

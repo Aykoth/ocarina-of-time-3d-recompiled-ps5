@@ -1,0 +1,62 @@
+name: Report a problem
+description: Something looks wrong, the game froze, or it closed by itself
+title: "[Problem] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **How to get the report file**
+
+        1. Right after you see the problem (within a minute), press **R3** to open the menu.
+        2. Choose **Game**, then **Report a problem**. The game saves the last minute of play to a file.
+        3. Copy the newest file from the `reports` folder inside the game's data folder on your PS5
+           (`/data/triaevum/oot3d/reports`) to your PC or phone, for example by FTP.
+        4. Drag that file into the box below.
+
+        If the game froze or closed by itself, just start it again: a file named `crash-...txt` is then waiting in the same folder.
+
+        The file holds the game's log and settings, the buttons pressed, your items and where Link was.
+        It has no name, account or network address. Everything posted here is public.
+
+        Please do not attach game dumps, ROMs or keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where were you and what were you doing?
+      placeholder: "Example: Inside the Deku Tree, basement, diving as young Link"
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: Report file
+      description: Drag the report-...txt or crash-...txt file here. A photo or short video helps too.
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options: ["Every time", "Sometimes", "Only once so far", "I have not tried"]
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Your copy of the game
+      options: ["American", "European"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version and PS5 firmware
+      placeholder: "v0.9.0, firmware 10.01"
+    validations:
+      required: true
